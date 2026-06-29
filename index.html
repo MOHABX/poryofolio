@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <style>
+        /* إضافة تأثير النزول السلس للصفحة كلها */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            width: 100%;
+            background-color: #0d0d12;
+            background-image: radial-gradient(rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-template-rows: 100px auto 100px;
+        }
+
+        header {
+            width: 100%;
+            grid-column: 1 / -1;
+            grid-row: 1 / 2;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        nav {
+            width: 90%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav img {
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            border: 2px solid #0ff;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #ccc;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #0ff;
+            text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
+        }
+
+        /* التنسيق الخاص بالعنصر المنير (القسم نفسه) 
+         استخدمنا outline بدل border عشان ميبوظش مساحات الـ Grid
+        */
+        .section-glow {
+            outline: 2px solid #0ff;
+            outline-offset: 10px;
+            /* بيبعد النور عن العنصر شوية عشان شكله يبقى أشيك */
+            border-radius: 15px;
+            box-shadow: 0 0 20px #0ff,
+                0 0 40px rgba(0, 255, 255, 0.3),
+                inset 0 0 15px rgba(0, 255, 255, 0.1);
+            transition: all 0.5s ease;
+            background: rgba(0, 255, 255, 0.02);
+            /* خلفية خفيفة جداً للقسم المنور */
+        }
+
+        main {
+            width: 100%;
+            grid-column: 1 / -1;
+            grid-row: 2 / 3;
+            display: grid;
+            grid-template-columns: 1fr 50px 2.5fr;
+            padding: 40px;
+            gap: 20px;
+        }
+
+        main .left {
+            grid-column: 1 / 2;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            height: fit-content;
+        }
+
+        main .left .top {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px;
+            /* مسافة بسيطة عشان الإضاءة */
+            transition: all 0.5s ease;
+        }
+
+        main .left .top #myphoto {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 3px solid #0ff;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+            margin-bottom: 20px;
+            object-fit: cover;
+        }
+
+        main .left .top #name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        main .left .top #description {
+            font-size: 14px;
+            color: #aaa;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        main .left .down {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        main .left .down #skills {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            padding: 10px;
+            /* مسافة بسيطة عشان الإضاءة */
+            transition: all 0.5s ease;
+        }
+
+        main .left .down #skills li {
+            margin: 5px 0;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        main .left .down #skills li:hover {
+            border-color: #0ff;
+            background: rgba(0, 255, 255, 0.05);
+        }
+
+        main .left .down #skills li a {
+            text-decoration: none;
+            color: #fff;
+            display: block;
+        }
+
+        main .right {
+            grid-column: 3 / -1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        main .right .project {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            padding: 15px;
+            /* مسافة بسيطة عشان الإضاءة */
+            transition: all 0.5s ease;
+        }
+
+        .pr-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .pr-card:hover {
+            border-color: #0ff;
+            box-shadow: 0 8px 30px rgba(0, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .pr-card a {
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pr-card img {
+            width: 100%;
+            height: 140px;
+            background-color: #2a2a2a;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            object-fit: cover;
+        }
+
+        .pr-card h3 {
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .pr-card p {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        footer {
+            width: 100%;
+            grid-column: 1 / -1;
+            grid-row: 3 / 4;
+            background: rgba(255, 255, 255, 0.02);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        footer .left {
+            transition: all 0.5s ease;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        footer .left ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        footer .left ul li a {
+            text-decoration: none;
+            color: #888;
+            transition: 0.3s;
+        }
+
+        footer .left ul li a:hover {
+            color: #0ff;
+        }
+
+        @media (max-width: 850px) {
+            main {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            main .left,
+            main .right {
+                grid-column: 1 / -1;
+            }
+
+            main .right {
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <img id="logo" src="./logo.png" alt="mohab logo">
+            <ul>
+                <li><a href="#skills" onclick="glowSection(this)">Skills</a></li>
+                <li><a href="#about" onclick="glowSection(this)">About</a></li>
+                <li><a href="#projects" onclick="glowSection(this)">Projects</a></li>
+                <li><a href="#contact" onclick="glowSection(this)">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="left">
+            <div class="top" id="about">
+                <img id="myphoto" src="./logo.png" alt="Profile Photo">
+                <h1 id="name">Mohab Fahd Sallam</h1>
+                <p id="description">
+                    Full-Stack Developer passionate about creating intuitive and dynamic user experiences.
+                </p>
+            </div>
+            <div class="down">
+                <ul id="skills">
+                    <li>HTML / CSS / JS</li>
+                    <li>Node.js</li>
+                    <li>MySQL / Database</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="right">
+            <div class="project" id="projects">
+                <div class="pr-card">
+                    <a href="https://mohabx.github.io/avatar/avatar.html">
+                        <img src="./avatar.png" alt="Avatar Project">
+                        <h3>avatar</h3>
+                        <!-- <p>A brief description of the project highlighting the main technologies used and the problem itsolves.</p> -->
+                    </a>
+                </div>
+                <div class="pr-card">
+                    <a href="https://mohabx.github.io/adidas-lite/">
+                        <img src="./adidas.png" alt="Adidas Project">
+                        <h3>adidas </h3>
+                        <!-- <p>A brief description of the project highlighting the main technologies used and the problem itsolves.</p> -->
+                    </a>
+                </div>
+                <div class="pr-card">
+                    <a href="https://mohabx.github.io/ead-adha-mobark/">
+                        <img src="./ead saed.png" alt="Ead Saed Project">
+                        <h3>Ead Saed</h3>
+                        <!-- <p>A brief description of the project highlighting the main technologies used and the problem itsolves.</p> -->
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="left" id="contact">
+            <ul>
+                <li><a href="https://github.com/MOHABX" target="_blank">Github</a></li>
+                <li><a href="mailto:ms9949057@gmail.com" target="_blank">gmail</a></li>
+                <li><a href="https://wa.me/201142744823" target="_blank">whatsapp</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        function glowSection(linkElement) {
+
+            const targetId = linkElement.getAttribute('href').substring(1);
+
+            const targetSection = document.getElementById(targetId);
+
+            const allGlowingSections = document.querySelectorAll('.section-glow');
+            allGlowingSections.forEach(section => {
+                section.classList.remove('section-glow');
+            });
+
+
+            if (targetSection) {
+                targetSection.classList.add('section-glow');
+            }
+        }
+    </script>
+</body>
+
+</html>
